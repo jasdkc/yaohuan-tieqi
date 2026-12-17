@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 游戏 | 《曜环铁骑：无尽万人无双 3D》 |
-| 本地入口 | `D:\AI\Antigravity\game\index.html`（唯一游戏源文件，6888 行 / 384 KB） |
+| 本地入口 | `D:\AI\Antigravity\game\index.html`（唯一游戏源文件，约 7129 行 / 397 KB） |
 | 在线游玩 | https://jasdkc.github.io/yaohuan-tieqi/ |
 | GitHub 仓库 | https://github.com/jasdkc/yaohuan-tieqi （public，**独立项目**，分支 `main`） |
 | 部署方式 | GitHub Pages：`main` 分支根目录（legacy build；`.nojekyll` 跳过 Jekyll）。push `main` 后 Pages 自动重建，约 30–60 秒生效 |
@@ -64,9 +64,28 @@
 - 线上验证（16:22–16:23）：`https://jasdkc.github.io/yaohuan-tieqi/` → 200，384,179 bytes，title「曜环铁骑 · 无尽万人无双 3D」，`README.md` → 200。无头 Chrome 打开线上 URL → 菜单显示 → 点开始 → 按住 W 2.2s → 第 1 关、击杀 27、存活 5,475、HP 160/160；约 58 fps（SwiftShader 软件渲染，仅供参考），无 JS 异常；页面内 `DRAG_YAW_SENS = 0.013, DRAG_PITCH_SENS = 0.008`。截图临时存于 `%TEMP%\game-review\standalone-live-play.png`（未入库）。
 - 本 `WORKLOG.md` 随后随 docs commit 入库并触发一次 Pages 重建（只增文档，不影响游戏页面）。线上日志副本：https://github.com/jasdkc/yaohuan-tieqi/blob/main/WORKLOG.md 。
 
+### 2026-12-17 16:48–16:56 · 8-bit 背景音乐 + 技能音效升级（按用户要求）
+- 用户要求：「写一下音乐……8-bits 风格……对应的技能音效也稍微升级一下，结合这个风格，搞酷炫一点」。
+- 改动文件：`index.html`（+274 / −28 行；384,179 → 397,526 bytes）、`README.md`（新增「音乐与音效」一节）、`WORKLOG.md`。玩法数值 / 输入 / 画面逻辑未动；`index.html` 新 SHA-256 `3ca21e4c9a02ed7be227c1b295416e99e8c4a0555f94048a136d518ab3258d2e`；约 7129 行。
+- 背景音乐（`SoundEngine` 新增，纯 WebAudio 合成、无音频素材；`BGM_*` 常量现从 index.html 第 1296 行起）：
+  - 152 BPM、E 小调、16 小节（≈25.26s）英雄战斗循环。A 段：Em-C-G-D / Em-C-D-B；B 段：C-D-Em-G / C-D-B-B，再循环回 A。
+  - 4 个通道：25% 占空比脉冲主旋律（`BGM_MELODY`，带 0.296s 附点八分延迟回声）、12.5% 脉冲 16 分琶音（`BGM_ARP_SEQ`，B 段自动升八度）、三角波贝斯（`BGM_BASS_PAT`，根音 / 八度 / 五度弹跳）、噪声鼓组（kick 165→42Hz 正弦；snare 带通噪声 + 185Hz 三角；16 分 hat、段落开头 crash、第 8 / 16 小节尾 snare fill）。
+  - `createPeriodicWave` 构建 25% / 12.5% / 50% 脉冲波（NES 味）；总线 `musicBus → DynamicsCompressor → destination`；播放音量 0.50（UPGRADE 0.24、PAUSED 0.12、GAMEOVER / MENU 0）。静音按钮（`sfx.muted`）同样把 BGM 压到 0。
+  - `SoundEngine.updateMusic(state)` 由 `animate()` 每帧调用（`sfx.updateMusic(state)`，现第 7121 行）：用 `ctx.currentTime` 提前 0.14s 排程；选强化 / 暂停继续播但压低，gameover 停排淡出，重新开始从第 1 小节。标签页隐藏后恢复会自动对齐下一小节，不补播旧音符。
+- 技能音效：`SoundEngine.playSkill(type, evolved = null)`（现第 1545 行）从单个锯齿 / 正弦扫频升级为 8-bit 分层音型；`activateSkill()` 传入 `sk.evolved`；旧 `playLightSpeed()` 已删除（光速现在走 `playSkill('ram','lightspeed')`）：
+  - 基础：ram = 引擎上滑 + 五连上行动机 + 涡轮噪声；overclock = Power-Up 五连上行琶音 + 双声部脉冲 + 涡轮升调；emp = 高压电流骤降 + 六段电弧抖动 + 次低频冲击。
+  - 进化专属（6 个都有）：lightspeed（高频音阶连闪 + 噪声尾焰）、juggernaut（重低音下坠 + 熔岩噪声 + 保留核爆声）、mega_barrel（金属「锵」+ 齿轮旋转）、map_cannon（电容下坠 + 核爆）、blackhole（引力下坠 / 失重余响）、ally_squad（复制哔声 + 合奏和弦）。
+- 验证（本机 `%TEMP%\game-review\` 临时脚本 + 无头 Chrome 159）：
+  - 对提取的 module 脚本 `node --check` 通过；BGM 16 条旋律均为 16 token 且合法；`sfx.playSkill` 6 处调用与 `updateMusic` 调用检查正常。
+  - 本地实跑：点击开始后 AudioContext `running`；开始 1.2s 已创建 41 个 oscillator、16 个 bufferSource、`pw=3`；再等 2s oscillator 41→103（delta 62），BGM 持续排程。
+  - 键盘真实派发 Space / Q / E：各在 120ms 内新增 13 / 15 / 16 个 oscillator，技能条进入「生效」/ CD；无 JS exception、无 console error（仅 favicon 404 两条）。暂停 overlay 显示、点继续恢复。
+  - 把页面内 `SoundEngine` 提取出来在 OfflineAudioContext 渲染：整段 26.4s BGM `peak=0.3547, rms=0.0668, clipped=0`（播放音量 0.50）；9 个技能 / 进化分支全部渲染成功、无报错，peak 0.25–0.31。结果存 `%TEMP%\game-review\offline-audio-result.json`、截图 `audio-check.png`（未入库）。
+- 发布：commit `287053a40a10f23b5aa66165838d78468702d796`（`feat: add 8-bit chiptune BGM and upgrade skill SFX`）push `main` 成功（`66fbde9..287053a`）；Pages build 对应该 commit `built`（16:55:50）；线上 `https://jasdkc.github.io/yaohuan-tieqi/` 200 / 397,526 bytes，含 `BGM_BPM = 152` 与 `_chipOsc(`。
+  - 线上复测（同样 CDP 遥测）：AudioContext running，osc 41→104（2s delta 63），Space / Q / E 各 +11 / +16 / +16，9 个进化分支全部无错；暂停 / 恢复正常，无 JS exception。
+
 ## 给后续接手者的关键提醒
 1. 本地游戏源文件只有 `index.html`。改完后：验证 → `git add` → commit（`jasdkc <jasonxu93@gmail.com>`，勿写 token）→ `git push origin main`。GitHub Pages 从 main 根目录直接发布（`.nojekyll`），等约 30–60 秒即可刷新 https://jasdkc.github.io/yaohuan-tieqi/ ；加 `?v=时间戳` 可绕开缓存确认最新。
 2. **别再把游戏塞进 GreaterBayAreaMetro 或其他项目**；它是独立仓库。
-3. 要改鼠标拖拽灵敏度：`index.html` 的 `DRAG_YAW_SENS` / `DRAG_PITCH_SENS`（第 3041 行附近，现 0.013 / 0.008）。手机划屏：`TOUCH_YAW_SENS` / `TOUCH_PITCH_SENS`（0.0165 / 0.0105）；FPS 指针锁定：`mousemove` 里的 0.0028 / 0.0023。改完追加本日志并 push。
+3. 要改鼠标拖拽灵敏度：`index.html` 的 `DRAG_YAW_SENS` / `DRAG_PITCH_SENS`（现约第 3280 行，0.013 / 0.008）。背景音乐在 `BGM_*` 常量与 `_scheduleBgmStep` / `updateMusic`（现约第 1296 行起）；技能音效在 `playSkill`（现约第 1545 行）。手机划屏：`TOUCH_YAW_SENS` / `TOUCH_PITCH_SENS`（0.0165 / 0.0105）；FPS 指针锁定：`mousemove` 里的 0.0028 / 0.0023。改完追加本日志并 push。
 4. 没有自动测试 / 构建脚本。可参考本日志用临时静态服务器 + 无头 Chrome CDP 实跑；临时文件放 `%TEMP%\game-review\`，不要入库。
 5. Pages API：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages`（`build_type=legacy`，`source main /`）；构建记录：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages/builds`。
