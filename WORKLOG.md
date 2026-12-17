@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 游戏 | 《曜环铁骑：无尽万人无双 3D》 |
-| 本地入口 | `D:\AI\Antigravity\game\index.html`（唯一游戏源文件，约 7129 行 / 397 KB） |
+| 本地入口 | `D:\AI\Antigravity\game\index.html`（唯一游戏源文件，约 7223 行 / 403 KB） |
 | 在线游玩 | https://jasdkc.github.io/yaohuan-tieqi/ |
 | GitHub 仓库 | https://github.com/jasdkc/yaohuan-tieqi （public，**独立项目**，分支 `main`） |
 | 部署方式 | GitHub Pages：`main` 分支根目录（legacy build；`.nojekyll` 跳过 Jekyll）。push `main` 后 Pages 自动重建，约 30–60 秒生效 |
@@ -83,9 +83,27 @@
 - 发布：commit `287053a40a10f23b5aa66165838d78468702d796`（`feat: add 8-bit chiptune BGM and upgrade skill SFX`）push `main` 成功（`66fbde9..287053a`）；Pages build 对应该 commit `built`（16:55:50）；线上 `https://jasdkc.github.io/yaohuan-tieqi/` 200 / 397,526 bytes，含 `BGM_BPM = 152` 与 `_chipOsc(`。
   - 线上复测（同样 CDP 遥测）：AudioContext running，osc 41→104（2s delta 63），Space / Q / E 各 +11 / +16 / +16，9 个进化分支全部无错；暂停 / 恢复正常，无 JS exception。
 
+### 2026-12-17 17:01–17:08 · 修复：核能地图炮每轮炮响 + 量子镜像分身音效（按用户反馈）
+- 用户反馈：① 核能地图炮每次激活后开几轮炮，但只有第一轮有音效；② 量子镜像分身召唤出来的队友也应有相应的音效。
+- 根因：`spawnMapCannonBeam()` 原来的 `sfx.playNukeBoom()` 放在 `if (!isClone)` 里，而且只是很闷的低频噪声；玩家后续齐射只有它（首轮另有 `playSkill` 的明亮音型，所以听感上「只有第一轮有」），分身（`isClone=true`）的所有炮束则完全静音。分身的镜像技能、普攻、持续技能此前也都无音频调用。
+- 改动文件：`index.html`（+96 / −2 行；397,526 → 402,581 bytes）、`README.md`（音乐与音效补两条说明）。新 SHA-256 `99fdd1671e2040f1aa45824003fdd8fa452072cff44894f5b826030bcccbd57e`；7223 行。
+- `index.html` 具体改动：
+  - `spawnMapCannonBeam()` 现在无条件调用新 `sfx.playMapCannonShot(isClone)`（玩家与分身、每一轮都调用）；震屏 / 冲击波 / 飘字仍仅玩家。
+  - 新 `SoundEngine.playMapCannonShot(isClone)`：每轮炮击都有可听的中高频芯片炮声（上滑脉冲 → 五连下行音阶 → 带通噪声爆）；玩家轮另叠 `playNukeBoom`；分身 0.62 音量 + 0.12s 节流，多辆同步齐射只播一次「分身穿云炮齐射」声（防 8 辆叠加爆音）。
+  - 从 `playSkill('overclock','map_cannon')` 去掉重复的 `playNukeBoom()`（第一轮改由 playMapCannonShot 提供）；首轮仍有完整充能音型 + 炮声。
+  - 新增分身音效：`playCloneSummon`（召唤闪现琶音，`spawnAllySquad` 调 1 次）、`playCloneMirror(type, evolved)`（`triggerClonesMirrorSkill` 在 ram / overclock 分支各调 1 次；各进化有不同音型）、`playCloneShoot`（分身主炮小 blip，0.065s 节流）、`playCloneSweepTick`（分身旋转巨炮扫场，0.24s 节流）、`playCloneQuakeTick`（分身泰坦震地，0.22s 节流）。相应调用点在 `updateAllyTanks`。
+  - 音效全部复用现有 `_chipOsc` / `_noiseHit` 合成器；未新增音频文件。
+- 验证（无头 Chrome 159 + 临时 `%TEMP%\game-review\mapcannon-clone-check.mjs`；把 index.html 复制到系统临时目录并注入只在测试态存在的调试钩子来强制进化 / 施放技能，项目文件不带钩子）：
+  - 强制 emp → ally_squad：召唤 3 个分身，`playCloneSummon(3)` 音频实际合成 1 次；无异常。
+  - 强制 overclock → map_cannon（dur 5.3s）施放：玩家 `playMapCannonShot(false)` 实际合成 **5 次**（t≈170 / 1413 / 2665 / 3916 / 5168ms，即首轮 + 后续 4 轮）；分身齐射层 **5 次**（同一时间线，每次只合成 1 声）；`playCloneMirror('overclock','map_cannon')` 1 次 → **第一轮之后每一轮都有新的可听音效**。
+  - 强制 mega_barrel：`playCloneMirror('overclock','mega_barrel')` 1 次，1.1s 内 clone sweep tick 5 次；强制 juggernaut：`playCloneMirror('ram','juggernaut')` 1 次，1.1s 内 quake tick 3 次；普通 ram mirror 也验证。6.5s 内分身普攻 blip 被接受约 53–60 次（按 0.065s 限流）。
+  - OfflineAudioContext 单测（1.4s）：mapCannon/player peak 0.1754、cloneVolley 0.1119、cloneSummon 0.1318、cloneMirror 0.086–0.124、cloneShoot 0.043、cloneSweepTick 0.0395、cloneQuakeTick 0.0726，全部 clipped=0（最终增益下实测）。
+  - `node --check` 通过；完整 6.7s 实跑无 JS exception；原有 3 基础技能 + 9 进化分支 audio-check 未受影响。
+- 发布：commit `673014899e103f2c84d2d8b253a8181ef8f92aba`（`fix: add per-salvo map cannon SFX and clone audio feedback`）push `main` 成功（`de61614..6730148`）；GitHub Pages deployment sha 6730148 → success（09:06:35Z created / 09:06:48Z success）；线上 `https://jasdkc.github.io/yaohuan-tieqi/` HTTP 200 / 402,581 bytes，SHA-256 与本地一致，含 `playMapCannonShot` / `playCloneMirror` / `playCloneSummon`。
+
 ## 给后续接手者的关键提醒
 1. 本地游戏源文件只有 `index.html`。改完后：验证 → `git add` → commit（`jasdkc <jasonxu93@gmail.com>`，勿写 token）→ `git push origin main`。GitHub Pages 从 main 根目录直接发布（`.nojekyll`），等约 30–60 秒即可刷新 https://jasdkc.github.io/yaohuan-tieqi/ ；加 `?v=时间戳` 可绕开缓存确认最新。
 2. **别再把游戏塞进 GreaterBayAreaMetro 或其他项目**；它是独立仓库。
-3. 要改鼠标拖拽灵敏度：`index.html` 的 `DRAG_YAW_SENS` / `DRAG_PITCH_SENS`（现约第 3280 行，0.013 / 0.008）。背景音乐在 `BGM_*` 常量与 `_scheduleBgmStep` / `updateMusic`（现约第 1296 行起）；技能音效在 `playSkill`（现约第 1545 行）。手机划屏：`TOUCH_YAW_SENS` / `TOUCH_PITCH_SENS`（0.0165 / 0.0105）；FPS 指针锁定：`mousemove` 里的 0.0028 / 0.0023。改完追加本日志并 push。
+3. 要改鼠标拖拽灵敏度：`index.html` 的 `DRAG_YAW_SENS` / `DRAG_PITCH_SENS`（现约第 3368 行，0.013 / 0.008）。背景音乐在 `BGM_*` 常量与 `_scheduleBgmStep` / `updateMusic`（现约第 1296 行起）；技能音效在 `playSkill`（约第 1548 行）/ `playMapCannonShot`（约第 1635 行）/ `playClone*`（约第 1652 行起）；分身音效调用点在 `triggerClonesMirrorSkill`（约第 4091 行）/ `spawnAllySquad` / `updateAllyTanks`。手机划屏：`TOUCH_YAW_SENS` / `TOUCH_PITCH_SENS`（0.0165 / 0.0105）；FPS 指针锁定：`mousemove` 里的 0.0028 / 0.0023。改完追加本日志并 push。
 4. 没有自动测试 / 构建脚本。可参考本日志用临时静态服务器 + 无头 Chrome CDP 实跑；临时文件放 `%TEMP%\game-review\`，不要入库。
 5. Pages API：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages`（`build_type=legacy`，`source main /`）；构建记录：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages/builds`。
