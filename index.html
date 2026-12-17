@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>曜环铁骑 · 无尽万人无双 3D</title>
+  <title>曜环先锋 · 无尽万人无双 3D</title>
   <style>
     :root {
       --bg-dark: rgba(11, 16, 26, 0.78);
@@ -119,6 +119,9 @@
     .wave-title { font-size: 16px; font-weight: 900; color: var(--gold); letter-spacing: 0.8px; white-space: nowrap; }
     .wave-remain { font-size: 17px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .wave-remain span { color: #fb923c; }
+    .wave-bar.boss-phase { border-color: rgba(244, 63, 94, 0.85); box-shadow: 0 0 22px rgba(244, 63, 94, 0.42); }
+    .wave-bar.boss-phase .wave-remain { color: #fde047; }
+    .wave-bar.boss-phase #stage-fill { background: linear-gradient(90deg, #dc2626, #f43f5e, #facc15); }
     .wave-meta { display: flex; gap: 11px; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
     .wave-meta b { color: #f8fafc; font-variant-numeric: tabular-nums; }
     #stage-fill { background: linear-gradient(90deg, #f59e0b, #f97316, #ef4444, #ec4899); }
@@ -383,17 +386,17 @@
     .overlay.hidden { display: none; }
 
     .start-card {
-      max-width: 790px; width: 100%; padding: 30px 36px; text-align: center;
-      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(245, 185, 66, 0.45);
-      border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      max-width: 580px; width: 100%; padding: 28px 34px; text-align: center;
+      background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(245, 185, 66, 0.48);
+      border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
     }
-    .badge-top { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(245, 185, 66, 0.16); border: 1px solid rgba(245, 185, 66, 0.5); color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 12px; }
-    .start-title { font-size: 40px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(135deg, #ffffff 0%, #fde68a 55%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-    .start-sub { color: #cbd5e1; font-size: 14.5px; line-height: 1.75; margin-bottom: 20px; }
-    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; text-align: left; }
-    .feature-item { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.11); }
-    .feature-item h4 { font-size: 13px; color: var(--gold); margin-bottom: 5px; }
-    .feature-item p { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+    .badge-top { display: inline-block; padding: 4px 14px; border-radius: 999px; background: rgba(245, 185, 66, 0.16); border: 1px solid rgba(245, 185, 66, 0.5); color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+    .start-title { font-size: 42px; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, #ffffff 0%, #fde68a 55%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+    .start-sub { color: #e2e8f0; font-size: 14.5px; line-height: 1.75; margin-bottom: 20px; }
+    .start-rules { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; text-align: left; }
+    .start-rule { padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.11); font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .start-rule b { color: var(--gold); }
+    .start-controls-hint { margin-top: 14px; font-size: 11.5px; color: var(--text-dim); line-height: 1.5; }
     .primary-btn { padding: 14px 46px; font-size: 18px; font-weight: 900; letter-spacing: 2px; color: #0f172a; background: linear-gradient(135deg, #fde047, #f59e0b); border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 8px 28px rgba(245, 158, 11, 0.45); transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s; }
     .primary-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 34px rgba(245, 158, 11, 0.62); filter: brightness(1.06); }
 
@@ -803,6 +806,9 @@
       .badge-top { font-size: 10.5px; padding: 3px 10px; margin-bottom: 6px; }
       .start-title { font-size: 24px; margin-bottom: 6px; }
       .start-sub { font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
+      .start-rules { gap: 5px; margin-bottom: 10px; }
+      .start-rule { padding: 6px 10px; font-size: 11px; line-height: 1.35; }
+      .start-controls-hint { margin-top: 8px; font-size: 10px; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
       .feature-item { padding: 8px 10px; }
       .feature-item h4 { font-size: 11.5px; margin-bottom: 2px; }
@@ -976,10 +982,10 @@
 
     <!-- Top Center: Stage 10,000-Kill Progression + Smooth Non-Blocking XP Bar -->
     <div id="hud-center">
-      <div class="wave-bar glass-panel">
+      <div class="wave-bar glass-panel" id="wave-bar">
         <div class="wave-top-row">
           <div class="wave-title" id="stage-label">第 1 关 · 5,500 大军</div>
-          <div class="wave-remain">本关进度 <span id="stage-kills">0</span> / <span id="stage-goal">6,000</span></div>
+          <div class="wave-remain" id="wave-remain">本关进度 <span id="stage-kills">0</span> / <span id="stage-goal">6,000</span></div>
           <div class="wave-meta">
             <span>在场 <b id="alive-count">5,502</b></span>
             <span>累计 <b id="kill-count">0</b></span>
@@ -1120,37 +1126,25 @@
     </div>
   </div>
 
-  <div id="wave-banner">第 1 关 · 敌军已包围太阳神星环圣坛，从先锋甲板全速突击！</div>
+  <div id="wave-banner">第 1 关 · 击杀 6,000 敌军召唤关卡霸主，击败即可进化神技！</div>
   <div id="damage-flash"></div>
 
   <!-- Start Overlay -->
   <div id="start-overlay" class="overlay">
     <div class="start-card">
-      <div class="badge-top">八边形环形浮空要塞 · GPU 万人无双 · PC 键鼠 + 手机触控双端原生适配</div>
-      <h1 class="start-title">曜环铁骑：无尽万人无双</h1>
+      <div class="badge-top">无尽万人无双 3D</div>
+      <h1 class="start-title">曜环先锋</h1>
       <p class="start-sub">
-        战车自<b>曜环浮空要塞</b>东南先锋甲板全速出击，沿对角星光大道杀入双环赛道与太阳神星环圣坛！敌军随关卡阶梯增兵（<b>5,500 → 20,000 人</b>），基础血速伤与弹幕同步攀升！<br />
-        小强化<b>超时自动择优装配</b>绝不卡顿，每关达成阶梯歼敌目标（<b>6,000 → 12,000 → 20,000 → 30,000…</b>）解锁<b>神话技能进化三选一</b>！
+        云海之上的浮空要塞「曜环」正遭万军围攻。<br />
+        驾驶重装战车冲出先锋甲板，在双环赛道中杀穿敌阵，守住中央太阳神星环。
       </p>
-      <div class="feature-grid">
-        <div class="feature-item">
-          <h4>🌌 全新八边形环形浮空要塞</h4>
-          <p>双层同心高速环道 + 四向对角星光大道 + 4 座 36 米可穿越凯旋拱门 + 四角星港/反应堆/水榭差异化地标，丝滑绕圈甩尾不卡墙！</p>
-        </div>
-        <div class="feature-item">
-          <h4>🤖 超时智能自动选卡 + Tab 细看</h4>
-          <p>战斗中绝不暂停打断节奏！底部快选卡 <b>5.5 秒未选将自动帮你装配最优推荐项</b>，也可按 <b>1/2/3</b> 抢选或 <b>Tab / 细看</b>暂停查看。</p>
-        </div>
-        <div class="feature-item">
-          <h4>🚀 立体弹幕与自动防空点射</h4>
-          <p>敌军不再只是木桩：漫天高对比度弹幕与高速可击毁导弹齐发，炮塔支持自动索敌与近距防空拦截！</p>
-        </div>
-        <div class="feature-item">
-          <h4>🖥️ 电脑键鼠 + 📱 手机触控独立分流</h4>
-          <p>电脑端 100% 保留 <b>FPS 自由鼠标视角 + 4 种模式 + 键鼠操控</b>；手机端自动启用 <b>360° 浮动摇杆 + 右手弧形技能键 + 划屏转视角 / 双指缩放</b>！</p>
-        </div>
+      <div class="start-rules">
+        <div class="start-rule"><b>⚔️ 清剿成长</b>：高速碾压并自动开火，升级即时三选一强化（超时自动择优）。</div>
+        <div class="start-rule"><b>👑 迎战霸主</b>：每关达标必降临<b>进化型关卡霸主</b>，躲避全图地图炮、激光与弹幕并将其击溃。</div>
+        <div class="start-rule"><b>✨ 解锁神技</b>：<b>击败霸主</b>即可三选一永久进化大技能，回满状态进入下一关。</div>
       </div>
-      <button class="primary-btn" id="btn-start">从先锋甲板全速出击！</button>
+      <button class="primary-btn" id="btn-start">立即出击</button>
+      <div class="start-controls-hint">PC：WASD 移动 · 鼠标视角 · SPACE / Q / E 技能 ｜ 手机：左摇杆 · 右技能 · 划屏转视角</div>
     </div>
   </div>
 
@@ -1765,6 +1759,24 @@
           gain.gain.setValueAtTime(0.13, now + off); gain.gain.exponentialRampToValueAtTime(0.001, now + off + 0.28);
           osc.connect(gain); gain.connect(this.ctx.destination); osc.start(now + off); osc.stop(now + off + 0.3);
         });
+      }
+      playBossMapCannonCharge() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        if (now - (this._lastBossCharge || 0) < 0.25) return;
+        this._lastBossCharge = now;
+        this._chipOsc(140, now, 0.55, 'p12', 0.06, 860, this.ctx.destination);
+        this._chipOsc(210, now + 0.12, 0.42, 'p25', 0.045, 1120, this.ctx.destination);
+      }
+      playBossMapCannonFire() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        if (now - (this._lastBossFire || 0) < 0.18) return;
+        this._lastBossFire = now;
+        const out = this.ctx.destination;
+        this._chipOsc(220, now, 0.38, 'p50', 0.095, 38, out);
+        this._chipOsc(620, now, 0.24, 'p25', 0.075, 110, out);
+        this._noiseHit(now, 0.42, 0.11, 'lowpass', 1800, 140, out, 1.2);
       }
       playNukeBoom() {
         if (this.muted || !this.ctx || !this.noiseBuf) return;
@@ -2605,8 +2617,62 @@
       return g;
     }
 
-    // 3 EPIC MEGA-BOSS ARCHETYPES (Spawns every 2 Stages: Stage 2, 4, 6, 8...!)
-    function createMegaBossMesh(archetype) {
+    // Boss Evolution Tiers & Dynamic Progress Weight (Fair Stage 1 -> Escalating Late-Game Colossi!)
+    function getAcquiredMythicCount() {
+      let n = 0;
+      for (const k in acquiredMythics) n += (acquiredMythics[k] || 0);
+      return n;
+    }
+
+    function getBossEvolutionProfile(st = stage) {
+      const mythics = getAcquiredMythicCount();
+      const lv = Math.max(1, typeof playerLevel === 'number' ? playerLevel : 1);
+      const progressWeight = 1 + (st - 1) * 0.55 + mythics * 0.32 + Math.max(0, lv - 4) * 0.04;
+
+      let tier = 1, tierLabel = 'I阶·初醒体', tierColor = 0xf59e0b, scale = 1.0;
+      if (st >= 6)      { tier = 4; tierLabel = `IV阶·终焉体+${st - 5}`; tierColor = 0xff1e56; scale = 1.38 + Math.min(0.42, (st - 6) * 0.06); }
+      else if (st >= 4) { tier = 3; tierLabel = 'III阶·觉醒体'; tierColor = 0xc084fc; scale = 1.24; }
+      else if (st >= 2) { tier = 2; tierLabel = 'II阶·强化体'; tierColor = 0x38bdf8; scale = 1.12; }
+
+      // Stage 1 is tuned for 0-mythic players (~5,200 HP, generous telegraph); Stage 2+ scales sharply with stage & mythic count
+      const hpMult = st === 1
+        ? 1.0
+        : (1.65 * Math.pow(1.62, st - 2)) * (1 + mythics * 0.24 + Math.max(0, lv - 6) * 0.03);
+      const dmgMult = st === 1 ? 0.68 : (0.92 + (st - 2) * 0.14);
+      const telegraphMult = st === 1 ? 1.28 : (st === 2 ? 1.10 : (st <= 4 ? 0.96 : Math.max(0.76, 0.90 - (st - 5) * 0.03)));
+      const cdMult = st === 1 ? 1.26 : (st === 2 ? 1.06 : (st <= 4 ? 0.90 : Math.max(0.66, 0.84 - (st - 5) * 0.04)));
+      const shieldRatio = tier === 1 ? 0.16 : (tier === 2 ? 0.28 : (tier === 3 ? 0.36 : 0.44));
+      const maxHitFrac = tier === 1 ? 0.18 : (tier === 2 ? 0.12 : (tier === 3 ? 0.085 : 0.06));
+
+      const weights = {
+        map_cannon_single: Math.max(10, 42 - tier * 8),
+        map_cannon_cross:  tier >= 2 ? (14 + tier * 7) : 0,
+        map_cannon_sweep:  tier >= 3 ? (12 + tier * 8) : 0,
+        laser_array:       18 + tier * 9,
+        orbital_artillery: 22 + tier * 4,
+        barrage_storm:     20 + tier * 6,
+        warp_strike:       tier >= 2 ? (14 + tier * 5) : 0
+      };
+      return { tier, tierLabel, tierColor, scale, hpMult, dmgMult, telegraphMult, cdMult, shieldRatio, maxHitFrac, progressWeight, weights };
+    }
+
+    function pickWeightedBossSkill(b) {
+      const w = (b.evo && b.evo.weights) ? b.evo.weights : { map_cannon_single: 1, laser_array: 1, orbital_artillery: 1 };
+      const entries = Object.entries(w).filter(([k, v]) => v > 0 && k !== b.lastSkill);
+      const pool = entries.length ? entries : Object.entries(w).filter(([, v]) => v > 0);
+      let total = 0;
+      for (const [, v] of pool) total += v;
+      let r = Math.random() * total;
+      for (const [k, v] of pool) {
+        r -= v;
+        if (r <= 0) { b.lastSkill = k; return k; }
+      }
+      b.lastSkill = pool[0][0];
+      return b.lastSkill;
+    }
+
+    // 3 EPIC EVOLVING MEGA-BOSS ARCHETYPES (Guaranteed every stage upon reaching kill goal!)
+    function createMegaBossMesh(archetype, evo = null) {
       const g = new THREE.Group();
       const matObsidian = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.3, metalness: 0.85 });
       const matCrimson = new THREE.MeshStandardMaterial({ color: 0x991b1b, emissive: 0x7f1d1d, emissiveIntensity: 0.65, roughness: 0.35, metalness: 0.72 });
@@ -2673,22 +2739,42 @@
       );
       bossShieldMesh.position.y = 7.5; bossShieldMesh.visible = false;
       g.add(body, halo, bossShieldMesh);
-      g.userData = Object.assign(g.userData || {}, { body, halo, shieldMesh: bossShieldMesh, coreMat });
+      let evoRing1 = null, evoRing2 = null;
+      if (evo && evo.tier >= 2) {
+        evoRing1 = new THREE.Mesh(
+          new THREE.TorusGeometry(13.2, 0.36, 8, 36),
+          new THREE.MeshBasicMaterial({ color: evo.tierColor, transparent: true, opacity: 0.72 })
+        );
+        evoRing1.position.y = 10.5; evoRing1.rotation.x = Math.PI * 0.36;
+        g.add(evoRing1);
+      }
+      if (evo && evo.tier >= 3) {
+        evoRing2 = new THREE.Mesh(
+          new THREE.TorusGeometry(15.6, 0.42, 8, 40),
+          new THREE.MeshBasicMaterial({ color: evo.tier >= 4 ? 0xfacc15 : 0xe879f9, transparent: true, opacity: 0.78 })
+        );
+        evoRing2.position.y = 11.5; evoRing2.rotation.y = Math.PI * 0.33; evoRing2.rotation.x = -Math.PI * 0.28;
+        g.add(evoRing2);
+      }
+      if (evo && evo.scale) g.scale.setScalar(evo.scale);
+      g.userData = Object.assign(g.userData || {}, { body, halo, shieldMesh: bossShieldMesh, coreMat, evoRing1, evoRing2 });
       return g;
     }
 
     function spawnStageBosses() {
       for (const b of bosses) dynamicGroup.remove(b.mesh);
       bosses = [];
+      stageBossSpawned = false;
+      stageBossPending = false;
       const hpM = getStageHpMult(), spdM = getStageSpdMult();
       const allSpots = [
-        { x: -105, z:  -65, name: `第${stage}关·星港环道统帅`, hp: Math.round(1600 * hpM) },
-        { x:   72, z: -135, name: `第${stage}关·熔金反应堆统帅`, hp: Math.round(2100 * hpM) },
-        { x: -135, z:   90, name: `第${stage}关·翡翠水榭统帅`, hp: Math.round(2400 * hpM) },
-        { x:    0, z: -212, name: `第${stage}关·北曜拱门总帅`, hp: Math.round(2600 * hpM) },
-        { x: -212, z:    0, name: `第${stage}关·西曜拱门铁帅`, hp: Math.round(2500 * hpM) }
+        { x: -105, z:  -65, name: `第${stage}关·星港环道精英`, hp: Math.round(1900 * hpM) },
+        { x:   72, z: -135, name: `第${stage}关·熔金反应堆精英`, hp: Math.round(2400 * hpM) },
+        { x: -135, z:   90, name: `第${stage}关·翡翠水榭精英`, hp: Math.round(2700 * hpM) },
+        { x:    0, z: -212, name: `第${stage}关·北曜拱门精英`, hp: Math.round(3000 * hpM) },
+        { x: -212, z:    0, name: `第${stage}关·西曜拱门精英`, hp: Math.round(2900 * hpM) }
       ];
-      // Escalate Patrol Boss count with Stage: St1: 2 | St2-3: 3 | St4-5: 4 | St6+: 5!
+      // Escalate roaming Elite Commander count: St1: 2 | St2-3: 3 | St4-5: 4 | St6+: 5
       const bossCount = stage === 1 ? 2 : (stage <= 3 ? 3 : (stage <= 5 ? 4 : 5));
       for (const sp of allSpots.slice(0, bossCount)) {
         const mesh = createBossMesh();
@@ -2697,43 +2783,160 @@
         mesh.position.set(sp.x, 0, sp.z);
         dynamicGroup.add(mesh);
         bosses.push({
-          isMega: false, name: sp.name, mesh, x: sp.x, z: sp.z, vx: 0, vz: 0, heading: Math.PI,
-          hp: sp.hp, maxHp: sp.hp, shield: 0, maxShield: 0, radius: 3.7 * sc, speed: 14 * spdM, stunTimer: 0,
-          ramCooldown: 0, shootCooldown: Math.max(1.4, 2.5 - stage * 0.16), animPhase: Math.random() * 6
+          isMega: false, isStageGuardian: false, name: sp.name, mesh, x: sp.x, z: sp.z, vx: 0, vz: 0, heading: Math.PI,
+          hp: sp.hp, maxHp: sp.hp, shield: 0, maxShield: 0, radius: 3.7 * sc, speed: 14.5 * spdM, stunTimer: 0,
+          ramCooldown: 0, shootCooldown: Math.max(1.2, 2.4 - stage * 0.16), animPhase: Math.random() * 6
         });
       }
+    }
 
-      // EVERY 2 STAGES (Stage 2, 4, 6, 8...): DEPLOY A COLOSSAL EPIC MEGA-BOSS WITH SPECIAL MECHANICS!
-      if (stage >= 2 && stage % 2 === 0) {
-        const cycle = ((stage / 2) - 1) % 3;
-        const specs = [
-          { arch: 'dreadnought', title: '赤穹裁决者·浮空重炮要塞', baseHp: 7800, spd: 13.5, rad: 9.2 },
-          { arch: 'storm',       title: '苍穹毁灭者·双核电磁泰坦', baseHp: 9200, spd: 15.5, rad: 8.6 },
-          { arch: 'overlord',    title: '末日统御者·重装末世巨兽', baseHp: 11200, spd: 12.0, rad: 10.2 }
-        ];
-        const sp = specs[cycle];
-        const megaHp = Math.round(sp.baseHp * hpM);
-        const mesh = createMegaBossMesh(sp.arch);
-        const mx = -95, mz = -95;
-        mesh.position.set(mx, 0, mz);
-        dynamicGroup.add(mesh);
-        bosses.push({
-          isMega: true, archetype: sp.arch,
-          name: `👑 第${stage}关霸主 · ${sp.title}`,
-          mesh, x: mx, z: mz, vx: 0, vz: 0, heading: -Math.PI * 0.75,
-          hp: megaHp, maxHp: megaHp, shield: 0, maxShield: 0, phase: 1,
-          radius: sp.rad, speed: sp.spd * spdM, stunTimer: 0,
-          ramCooldown: 0, shootCooldown: 2.2, specialCooldown: 4.5, specialIdx: 0,
-          warnText: '', warnTimer: 0, warpTarget: null, warpCharge: 0, animPhase: 0
-        });
-        if (state === GAME_STATE.PLAYING) {
-          sfx.playBossSiren();
-          showBanner(`🚨 终极霸主降临：【${sp.title}】空降曜环核心！躲避红圈与旋转激光！`);
+    // Guaranteed Evolved Stage Guardian Boss — spawns EVERY stage once kill goal is reached!
+    // Player MUST defeat this Boss to unlock the Mythic Skill Evolution draft.
+    function spawnStageGuardianBoss() {
+      if (stageBossSpawned) return;
+      stageBossPending = false;
+      stageBossSpawned = true;
+
+      const evo = getBossEvolutionProfile(stage);
+      const spdM = getStageSpdMult();
+      const specs = [
+        { arch: 'dreadnought', title: '赤穹裁决者·浮空重炮要塞', baseHp: 5200, spd: 14.0, rad: 9.2 },
+        { arch: 'storm',       title: '苍穹毁灭者·双核电磁泰坦', baseHp: 5600, spd: 16.2, rad: 8.6 },
+        { arch: 'overlord',    title: '末日统御者·重装末世巨兽', baseHp: 6100, spd: 12.6, rad: 10.2 }
+      ];
+      const sp = specs[(stage - 1) % specs.length];
+      const megaHp = Math.round(sp.baseHp * evo.hpMult);
+      const scaledRad = sp.rad * evo.scale;
+      const mesh = createMegaBossMesh(sp.arch, evo);
+
+      // Drop dramatically ~115m from player (preferring toward arena center), strictly inside octagon & obstacle-free
+      let mx = 0, mz = -85;
+      const toCenterAng = Math.atan2(-player.z, -player.x);
+      for (let attempt = 0; attempt < 16; attempt++) {
+        const ang = toCenterAng + (attempt === 0 ? 0 : (attempt % 2 === 0 ? 1 : -1) * Math.ceil(attempt / 2) * 0.38);
+        const dist = attempt < 8 ? 115 : 85;
+        const cx = player.x + Math.cos(ang) * dist;
+        const cz = player.z + Math.sin(ang) * dist;
+        if (!isInsideObstacle(cx, cz, scaledRad + 6)) { mx = cx; mz = cz; break; }
+      }
+
+      mesh.position.set(mx, 0, mz);
+      dynamicGroup.add(mesh);
+      const boss = {
+        isMega: true, isStageGuardian: true, archetype: sp.arch, evo,
+        name: `👑 第${stage}关霸主 · ${sp.title}`,
+        mesh, x: mx, z: mz, vx: 0, vz: 0, heading: Math.atan2(-(player.x - mx), -(player.z - mz)),
+        hp: megaHp, maxHp: megaHp, shield: 0, maxShield: 0, phase: 1,
+        shieldRatio: evo.shieldRatio, maxHitFrac: evo.maxHitFrac,
+        radius: scaledRad, speed: sp.spd * spdM * (1 + (evo.tier - 1) * 0.08), stunTimer: 0,
+        ramCooldown: 0, shootCooldown: 2.0, specialCooldown: 2.2, lastSkill: '',
+        warnText: `🚨 关卡霸主降临【${evo.tierLabel}】！击败以解锁神话进化！`, warnTimer: 3.4,
+        warpTarget: null, warpCharge: 0, animPhase: 0
+      };
+      bosses.push(boss);
+
+      // Brief grace clear of enemy bullets immediately around player on spawn
+      for (let i = enemyBullets.length - 1; i >= 0; i--) {
+        if ((enemyBullets[i].x - player.x) ** 2 + (enemyBullets[i].z - player.z) ** 2 < 34 * 34) {
+          dynamicGroup.remove(enemyBullets[i].mesh); enemyBullets.splice(i, 1);
+        }
+      }
+
+      spawnShockwave(mx, mz, 42, evo.tierColor);
+      spawnShockwave(mx, mz, 26, 0xffffff);
+      spawnParticles(mx, 8, mz, evo.tierColor, 28, 32, 1.5, 0.85);
+      sfx.playBossSiren();
+      sfx.playBossMapCannonCharge();
+      shakeIntensity = Math.max(shakeIntensity, 1.6);
+      showBanner(`🚨 关卡霸主降临！${sp.title}【${evo.tierLabel}】现身！击败它解锁神话进化！`);
+    }
+
+    function clearBossHazards(onlyBoss = null) {
+      if (!onlyBoss) {
+        for (const tg of megaTelegraphs) { dynamicGroup.remove(tg.grp); tg.ringMat.dispose(); tg.fillMat.dispose(); }
+        megaTelegraphs.length = 0;
+      }
+      for (let k = megaLasers.length - 1; k >= 0; k--) {
+        if (!onlyBoss || megaLasers[k].boss === onlyBoss) {
+          dynamicGroup.remove(megaLasers[k].mesh); megaLasers[k].geo.dispose(); megaLasers[k].mat.dispose();
+          megaLasers.splice(k, 1);
+        }
+      }
+      for (let k = bossMapCannons.length - 1; k >= 0; k--) {
+        if (!onlyBoss || bossMapCannons[k].boss === onlyBoss) {
+          const bc = bossMapCannons[k];
+          dynamicGroup.remove(bc.grp);
+          bc.geos.forEach(g => g.dispose());
+          bc.mats.forEach(m => m.dispose());
+          bossMapCannons.splice(k, 1);
         }
       }
     }
 
-    // Mega-Boss Special Mechanics: Telegraphed Ground Artillery Circles & 100m Rotating Plasma Lasers!
+    // Arena-Wide Boss Map Cannon (Telegraph corridor -> blazing full-map orbital plasma beam!)
+    function spawnBossMapCannon(boss, ox, oz, ang, opts = {}) {
+      const length = opts.length || 680;
+      const halfWidth = opts.halfWidth || 10.5;
+      const chargeTime = opts.chargeTime || 1.45;
+      const activeTime = opts.activeTime || 0.72;
+      const dmg = opts.dmg || 36;
+      const colorHex = opts.colorHex || 0xff1e56;
+      const centered = opts.centered !== false; // true: spans [-len/2, +len/2] across ox,oz
+      const trackFrac = opts.trackFrac || 0;
+
+      const grp = new THREE.Group();
+      grp.position.set(ox, 0.28, oz);
+      grp.rotation.y = ang;
+
+      const geos = [], mats = [];
+      const zOff = centered ? 0 : -length * 0.5;
+
+      const outerGeo = new THREE.PlaneGeometry(halfWidth * 2, length);
+      outerGeo.rotateX(-Math.PI / 2);
+      const outerMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false });
+      const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+      outerMesh.position.z = zOff;
+      geos.push(outerGeo); mats.push(outerMat); grp.add(outerMesh);
+
+      const fillGeo = new THREE.PlaneGeometry(halfWidth * 2, length);
+      fillGeo.rotateX(-Math.PI / 2);
+      const fillMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+      const fillMesh = new THREE.Mesh(fillGeo, fillMat);
+      fillMesh.position.set(0, 0.04, zOff);
+      fillMesh.scale.set(0.05, 1, 1);
+      geos.push(fillGeo); mats.push(fillMat); grp.add(fillMesh);
+
+      const railGeo = new THREE.PlaneGeometry(0.9, length);
+      railGeo.rotateX(-Math.PI / 2);
+      const railMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false });
+      const railL = new THREE.Mesh(railGeo, railMat); railL.position.set(-halfWidth, 0.06, zOff);
+      const railR = new THREE.Mesh(railGeo, railMat); railR.position.set( halfWidth, 0.06, zOff);
+      geos.push(railGeo); mats.push(railMat); grp.add(railL, railR);
+
+      const beamGeo = new THREE.CylinderGeometry(halfWidth * 0.85, halfWidth * 0.85, length, 10, 1, true);
+      beamGeo.rotateX(Math.PI / 2);
+      const beamMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.82, side: THREE.DoubleSide, depthWrite: false });
+      const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+      beamMesh.position.set(0, 2.8, zOff); beamMesh.visible = false;
+      geos.push(beamGeo); mats.push(beamMat); grp.add(beamMesh);
+
+      const coreGeo = new THREE.CylinderGeometry(halfWidth * 0.42, halfWidth * 0.42, length, 8, 1, true);
+      coreGeo.rotateX(Math.PI / 2);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthWrite: false });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      coreMesh.position.set(0, 2.8, zOff); coreMesh.visible = false;
+      geos.push(coreGeo); mats.push(coreMat); grp.add(coreMesh);
+
+      dynamicGroup.add(grp);
+      bossMapCannons.push({
+        boss, grp, outerMat, fillMesh, fillMat, railMat, beamMesh, beamMat, coreMesh, coreMat,
+        geos, mats, ox, oz, ang, length, halfWidth, centered, trackFrac,
+        chargeTime, maxCharge: chargeTime, activeTime, maxActive: activeTime,
+        fired: false, dmg, hitCd: 0, colorHex
+      });
+    }
+
+    // Mega-Boss Special Mechanics: Telegraphed Ground Artillery Circles & Long Rotating Plasma Lasers!
     function spawnMegaTelegraph(x, z, radius, delay, dmg, colorHex = 0xff2e55) {
       const grp = new THREE.Group();
       const ringMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false });
@@ -2746,7 +2949,7 @@
       megaTelegraphs.push({ grp, inner, ringMat, fillMat, x, z, radius, dmg, life: delay, maxLife: delay, colorHex });
     }
 
-    function spawnMegaLaser(boss, startAng, sweepRate, beamLen = 105, dmg = 34, colorHex = 0xff1e56) {
+    function spawnMegaLaser(boss, startAng, sweepRate, beamLen = 195, dmg = 34, colorHex = 0xff1e56, chargeTime = 1.25, activeTime = 2.85) {
       const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.55, depthWrite: false });
       const geo = new THREE.CylinderGeometry(0.45, 0.45, beamLen, 10);
       geo.rotateX(Math.PI / 2);
@@ -2757,7 +2960,7 @@
       dynamicGroup.add(mesh);
       megaLasers.push({
         boss, mesh, geo, mat, ang: startAng, sweepRate, beamLen, dmg,
-        chargeTime: 1.15, activeTime: 2.65, hitCd: 0
+        chargeTime, activeTime, hitCd: 0
       });
     }
 
@@ -3339,11 +3542,14 @@
     let modalChoices = [];
     let isMythicModalActive = false;
     let stageClearTriggered = false;
+    let stageBossSpawned = false;
+    let stageBossPending = false;
+    let lastDefeatedBossName = '';
     let autoPickEnabled = true;
     let autoPickTimer = 0, autoPickMax = 5.5, autoPickTargetIdx = 0;
 
     let bullets = [], missiles = [], enemyBullets = [], enemyHomingMissiles = [], burnZones = [], lightningBolts = [];
-    let allyTanks = [], blackHoles = [], afterimages = [], nukeClouds = [], mapCannons = [], megaTelegraphs = [], megaLasers = [];
+    let allyTanks = [], blackHoles = [], afterimages = [], nukeClouds = [], mapCannons = [], megaTelegraphs = [], megaLasers = [], bossMapCannons = [];
     let swarmBulletTimer = 1.2, swarmCurvedTimer = 3.2, homingThreatTimer = 4.5;
     let particles = [], shockwaves = [], skidmarks = [], skidIndex = 0;
     const MAX_SKIDS = 240;
@@ -4595,8 +4801,8 @@
         }
       }
       gainXpAndCheckLevel(xpGain);
-      if (stageKills >= getStageKillGoal(stage) && !stageClearTriggered) {
-        stageClearTriggered = true;
+      if (stageKills >= getStageKillGoal(stage) && !stageBossSpawned && !stageBossPending) {
+        stageBossPending = true;
       }
     }
 
@@ -4720,6 +4926,12 @@
     function damageBoss(boss, amount, opts = {}) {
       if (boss.hp <= 0) return false;
       let dmg = amount * (1 + player.armorPen);
+      // Anti-one-shot toughness cap for evolving Stage Bosses so late-game bursts feel meaty without skipping mechanics
+      if (boss.isMega && boss.maxHitFrac) {
+        const cap = boss.maxHp * boss.maxHitFrac;
+        if (dmg > cap) dmg = cap;
+      }
+      const shownDmg = Math.max(1, Math.round(dmg));
       // Mega-Boss Phase 2 Shield absorbs damage first!
       if (boss.shield > 0) {
         const abs = Math.min(boss.shield, dmg);
@@ -4731,17 +4943,18 @@
         }
       }
       if (dmg > 0) boss.hp -= dmg;
-      spawnFloatingText(boss.x, boss.isMega ? 11.5 : 7.2, boss.z, opts.isCrit ? `${Math.round(amount)}!` : `${Math.round(amount)}`, opts.isRam ? 'dmg-ram' : (opts.isCrit ? 'dmg-crit' : ''));
+      spawnFloatingText(boss.x, boss.isMega ? 11.5 : 7.2, boss.z, opts.isCrit ? `${shownDmg}!` : `${shownDmg}`, opts.isRam ? 'dmg-ram' : (opts.isCrit ? 'dmg-crit' : ''));
 
       // Mega-Boss Phase 2 Enrage Transition at 50% HP!
       if (boss.isMega && boss.phase === 1 && boss.hp > 0 && boss.hp <= boss.maxHp * 0.5) {
         boss.phase = 2;
         boss.speed *= 1.24;
-        boss.shield = Math.round(boss.maxHp * 0.28);
+        boss.shield = Math.round(boss.maxHp * (boss.shieldRatio || 0.28));
         boss.maxShield = boss.shield;
+        boss.specialCooldown = Math.min(boss.specialCooldown || 1.5, 1.3);
         if (boss.mesh.userData.shieldMesh) boss.mesh.userData.shieldMesh.visible = true;
         if (boss.mesh.userData.coreMat) boss.mesh.userData.coreMat.color.setHex(0xffffff);
-        boss.warnText = '🔥 狂暴二阶段激活！护盾充能 + 强化必杀连发！';
+        boss.warnText = '🔥 狂暴二阶段激活！护盾充能 + 强化全图必杀！';
         boss.warnTimer = 3.2;
         sfx.playBossSiren();
         spawnShockwave(boss.x, boss.z, 36, 0xfacc15);
@@ -4752,13 +4965,7 @@
       if (boss.hp <= 0) {
         const idx = bosses.indexOf(boss); if (idx !== -1) bosses.splice(idx, 1);
         dynamicGroup.remove(boss.mesh);
-        // Clean up any active lasers bound to this slain Mega-Boss
-        for (let k = megaLasers.length - 1; k >= 0; k--) {
-          if (megaLasers[k].boss === boss) {
-            dynamicGroup.remove(megaLasers[k].mesh); megaLasers[k].geo.dispose(); megaLasers[k].mat.dispose();
-            megaLasers.splice(k, 1);
-          }
-        }
+        clearBossHazards(boss);
         if (boss.isMega) {
           spawnShockwave(boss.x, boss.z, 46, 0xfacc15);
           spawnShockwave(boss.x, boss.z, 32, 0xff2e55);
@@ -4769,8 +4976,14 @@
           renderLiveUpgradeDock();
           player.hp = Math.min(player.maxHp, player.hp + Math.round(player.maxHp * 0.45));
           if (player.maxShield > 0) { player.shield = player.maxShield; updatePlayerVisualUpgrades(); }
-          showBanner(`🏆 史诗斩杀 ${boss.name}！奖励 +1,400 XP & 连升 2 次战车强化！`);
-          recordKill(!!opts.isRam, 1400, 2500);
+          totalKills++; score += 2500; gainXpAndCheckLevel(1400);
+          if (boss.isStageGuardian) {
+            lastDefeatedBossName = boss.name + (boss.evo ? `【${boss.evo.tierLabel}】` : '');
+            stageClearTriggered = true;
+            showBanner(`🏆 斩杀 ${boss.name}！解锁神话技能进化三选一！`);
+          } else {
+            showBanner(`🏆 史诗斩杀 ${boss.name}！奖励 +1,400 XP & 连升 2 次战车强化！`);
+          }
         } else {
           spawnShockwave(boss.x, boss.z, 26, 0xfacc15);
           spawnParticles(boss.x, 3.0, boss.z, 0xf97316, 26, 28, 1.5, 0.8);
@@ -5502,9 +5715,16 @@
         }
       }
 
-      // Compass arrow points toward Central Sun Core (0, 0) when starting on open SE Launch Deck!
-      if (!hasTarget) {
+      // Compass arrow: always track the active Stage Guardian Boss when >38m away; otherwise point to Sun Core when idle
+      const guardian = bosses.find(b => b.isStageGuardian);
+      if (guardian && ((guardian.x - player.x) ** 2 + (guardian.z - player.z) ** 2) > 38 * 38) {
         targetArrowGroup.visible = true;
+        arrowCone.material.color.setHex(0xff2e55);
+        targetArrowGroup.position.set(player.x, 3.6 + Math.sin(gameTime * 8) * 0.4, player.z);
+        targetArrowGroup.rotation.y = Math.atan2(-(guardian.x - player.x), -(guardian.z - player.z));
+      } else if (!hasTarget) {
+        targetArrowGroup.visible = true;
+        arrowCone.material.color.setHex(0xfacc15);
         targetArrowGroup.position.set(player.x, 3.3 + Math.sin(gameTime * 6) * 0.35, player.z);
         targetArrowGroup.rotation.y = Math.atan2(-(0 - player.x), -(0 - player.z));
       } else targetArrowGroup.visible = false;
@@ -5790,11 +6010,11 @@
         if (b.warnTimer > 0) b.warnTimer = Math.max(0, b.warnTimer - dt);
 
         const dx = player.x - b.x, dz = player.z - b.z, dSq = dx * dx + dz * dz;
-        // Always prioritize displaying the Mega-Boss bar when within 340m!
-        if (b.isMega && dSq < 340 * 340) { nearestBoss = b; nearestDistSq = -1; }
+        // Stage Guardian Boss bar is ALWAYS shown regardless of distance!
+        if (b.isStageGuardian || (b.isMega && dSq < 380 * 380)) { nearestBoss = b; nearestDistSq = -1; }
         else if (nearestDistSq >= 0 && dSq < nearestDistSq) { nearestDistSq = dSq; nearestBoss = b; }
 
-        const engageSq = b.isMega ? (320 * 320) : (195 * 195);
+        const engageSq = b.isStageGuardian ? Infinity : (b.isMega ? (360 * 360) : (195 * 195));
         if (dSq < engageSq) {
           const dist = Math.sqrt(dSq) || 1, spd = b.speed * (b.stunTimer > 0 ? (b.isMega ? 0.55 : 0.25) : 1.0);
           // Mega-Boss Storm Titan warp-blink charge logic!
@@ -5825,6 +6045,8 @@
           if (b.isMega) {
             const ud = b.mesh.userData;
             if (ud.halo) ud.halo.rotation.z += dt * (b.phase === 2 ? 4.5 : 2.2);
+            if (ud.evoRing1) { ud.evoRing1.rotation.z -= dt * (b.phase === 2 ? 3.2 : 1.7); ud.evoRing1.rotation.y += dt * 0.9; }
+            if (ud.evoRing2) { ud.evoRing2.rotation.z += dt * (b.phase === 2 ? 2.8 : 1.4); ud.evoRing2.rotation.x += dt * 0.7; }
             if (ud.shieldMesh && ud.shieldMesh.visible) ud.shieldMesh.rotation.y += dt * 1.4;
             if (ud.legL && ud.legR) {
               const swing = Math.sin(gameTime * 5.5) * 0.35;
@@ -5834,73 +6056,98 @@
             b.mesh.position.set(b.x, hoverY, b.z);
             b.mesh.rotation.y = b.heading;
 
-            // Mega-Boss Special Mechanics Cycle!
+            // Evolving Mega-Boss Weighted Full-Arena Special Skill Cycle!
             b.specialCooldown -= dt;
-            if (b.specialCooldown <= 0 && dist < 210) {
-              b.specialCooldown = b.phase === 2 ? 4.4 : 6.0;
-              b.specialIdx = (b.specialIdx + 1) % 3;
+            if (b.specialCooldown <= 0 && (b.isStageGuardian || dist < 240)) {
+              const evo = b.evo || getBossEvolutionProfile(stage);
+              const p2 = b.phase === 2;
+              const baseCd = p2 ? 3.8 : 5.2;
+              b.specialCooldown = Math.max(2.3, baseCd * evo.cdMult);
+              const sk = pickWeightedBossSkill(b);
               const baseAng = Math.atan2(-(player.x - b.x), -(player.z - b.z));
+              const dM = evo.dmgMult;
+              const tM = evo.telegraphMult;
 
-              if (b.archetype === 'dreadnought') {
-                if (b.specialIdx === 0) {
-                  b.warnText = '⚠️ 十字炽炎扫描激光蓄力中！迅速绕背或借掩体规避！'; b.warnTimer = 3.8;
-                  spawnMegaLaser(b, baseAng - 0.55, 0.48 * (b.phase === 2 ? 1.25 : 1), 102, 34, 0xff1e56);
-                  spawnMegaLaser(b, baseAng + Math.PI - 0.55, 0.48 * (b.phase === 2 ? 1.25 : 1), 102, 34, 0xff1e56);
-                  sfx.playBossSiren();
-                } else if (b.specialIdx === 1) {
-                  b.warnText = '⚠️ 卫星轨道红圈轰炸锁定！高速驶离红色警戒区！'; b.warnTimer = 2.6;
-                  const cnt = b.phase === 2 ? 8 : 6;
-                  for (let k = 0; k < cnt; k++) {
-                    const tx = THREE.MathUtils.clamp(player.x + player.vx * 0.45 + (Math.random() - 0.5) * 48, PLAY_MIN_X + 16, PLAY_MAX_X - 16);
-                    const tz = THREE.MathUtils.clamp(player.z + player.vz * 0.45 + (Math.random() - 0.5) * 48, PLAY_MIN_Z + 16, PLAY_MAX_Z - 16);
-                    spawnMegaTelegraph(tx, tz, 13.5, 1.35 + k * 0.08, 40, 0xff2e55);
-                  }
-                } else {
-                  b.warnText = '⚠️ 浮空要塞重炮齐射 + 20 发螺旋弹幕！'; b.warnTimer = 2.4;
-                  const mCnt = b.phase === 2 ? 5 : 3;
-                  for (let m = 0; m < mCnt; m++) spawnEnemyHomingMissile(b.x + (m - 1) * 4, b.z);
-                  fireEnemyRing(b.x, b.z, b.phase === 2 ? 20 : 14, gameTime * 2, { colorType: 'gold', speed: 36 + stage * 2, dmg: 18, life: 5.0 });
+              if (sk === 'map_cannon_single') {
+                b.warnText = '⚠️ 全图轨道地图炮锁定！迅速横向甩尾撤离红色炮道！'; b.warnTimer = 2.6;
+                spawnBossMapCannon(b, b.x, b.z, baseAng, {
+                  length: 720, halfWidth: 10.5 + evo.tier * 1.1, chargeTime: 1.50 * tM, activeTime: 0.78,
+                  dmg: Math.round(38 * dM), colorHex: 0xff1e56, centered: true, trackFrac: 0.25
+                });
+                if (p2 && evo.tier >= 2) {
+                  spawnBossMapCannon(b, b.x, b.z, baseAng + 0.34, {
+                    length: 720, halfWidth: 8.5, chargeTime: 1.72 * tM, activeTime: 0.70,
+                    dmg: Math.round(32 * dM), colorHex: 0xf97316, centered: true
+                  });
+                  spawnBossMapCannon(b, b.x, b.z, baseAng - 0.34, {
+                    length: 720, halfWidth: 8.5, chargeTime: 1.72 * tM, activeTime: 0.70,
+                    dmg: Math.round(32 * dM), colorHex: 0xf97316, centered: true
+                  });
                 }
-              } else if (b.archetype === 'storm') {
-                if (b.specialIdx === 0) {
-                  b.warnText = '⚠️ 电磁泰坦瞬移雷霆突袭锁定！快侧向甩尾闪开红圈！'; b.warnTimer = 2.4;
-                  const tx = THREE.MathUtils.clamp(player.x + player.vx * 0.35, PLAY_MIN_X + 22, PLAY_MAX_X - 22);
-                  const tz = THREE.MathUtils.clamp(player.z + player.vz * 0.35, PLAY_MIN_Z + 22, PLAY_MAX_Z - 22);
-                  b.warpTarget = { x: tx, z: tz }; b.warpCharge = 1.15;
-                  spawnMegaTelegraph(tx, tz, 16, 1.15, 42, 0xa855f7);
-                  sfx.playBossSiren();
-                } else if (b.specialIdx === 1) {
-                  b.warnText = '⚠️ 双核泰坦超载雷爆圈 + 24 发减速弹幕风暴！'; b.warnTimer = 2.6;
-                  spawnMegaTelegraph(b.x, b.z, 36, 1.2, 38, 0x38bdf8);
-                  fireEnemyRing(b.x, b.z, b.phase === 2 ? 24 : 16, gameTime * 1.8, { colorType: 'cyan', speed: 34 + stage * 2, dmg: 16, slowDur: 1.1, life: 5.0 });
-                } else {
-                  b.warnText = '⚠️ 电磁泰坦高空重火弹幕倾泻！'; b.warnTimer = 2.4;
-                  const mCnt = b.phase === 2 ? 6 : 4;
-                  for (let m = 0; m < mCnt; m++) spawnEnemyHomingMissile(b.x + (m - 2) * 3.5, b.z);
-                  fireEnemyRing(b.x, b.z, 16, gameTime, { colorType: 'red', speed: 40 + stage * 2, dmg: 18, life: 4.8 });
+                sfx.playBossMapCannonCharge();
+              } else if (sk === 'map_cannon_cross') {
+                const arms = (evo.tier >= 4 || (evo.tier >= 3 && p2)) ? 3 : 2;
+                b.warnText = `⚠️ ${arms === 2 ? '十字' : '六芒星'}全图毁灭地图炮！立刻驶入扇形安全区！`; b.warnTimer = 2.8;
+                const offset = baseAng + (Math.random() - 0.5) * 0.3;
+                for (let k = 0; k < arms; k++) {
+                  spawnBossMapCannon(b, player.x, player.z, offset + (Math.PI * k) / arms, {
+                    length: 760, halfWidth: 9.5 + evo.tier * 0.9, chargeTime: 1.62 * tM, activeTime: 0.76,
+                    dmg: Math.round(36 * dM), colorHex: k % 2 === 0 ? 0xff1e56 : 0xa855f7, centered: true
+                  });
                 }
+                sfx.playBossSiren();
+                sfx.playBossMapCannonCharge();
+              } else if (sk === 'map_cannon_sweep') {
+                const lanes = p2 ? 4 : 3;
+                const spacing = 58;
+                const laneAng = Math.random() * Math.PI;
+                const pxDir = Math.cos(laneAng), pzDir = -Math.sin(laneAng);
+                b.warnText = `⚠️ 平行封路全图地图炮齐射（${lanes} 道）！穿行安全通道！`; b.warnTimer = 2.9;
+                for (let k = 0; k < lanes; k++) {
+                  const off = (k - (lanes - 1) * 0.5) * spacing;
+                  spawnBossMapCannon(b, player.x + pxDir * off, player.z + pzDir * off, laneAng, {
+                    length: 780, halfWidth: 11.0, chargeTime: 1.68 * tM + k * 0.08, activeTime: 0.78,
+                    dmg: Math.round(38 * dM), colorHex: 0xf43f5e, centered: true
+                  });
+                }
+                sfx.playBossSiren();
+                sfx.playBossMapCannonCharge();
+              } else if (sk === 'laser_array') {
+                const count = evo.tier === 1 ? 2 : (evo.tier >= 4 && p2 ? 4 : 3);
+                const len = 185 + evo.tier * 28;
+                const rate = (0.34 + evo.tier * 0.055) * (p2 ? 1.24 : 1.0) * (Math.random() < 0.5 ? 1 : -1);
+                b.warnText = `⚠️ ${count} 向超长旋转死光阵蓄力中！绕圈高速走位规避！`; b.warnTimer = 3.8;
+                for (let k = 0; k < count; k++) {
+                  spawnMegaLaser(b, baseAng + (Math.PI * 2 * k) / count + 0.35, rate, len, Math.round(32 * dM), evo.tierColor, 1.38 * tM, 2.9);
+                }
+                sfx.playBossSiren();
+              } else if (sk === 'orbital_artillery') {
+                const cnt = 6 + evo.tier * 2 + (p2 ? 3 : 0);
+                b.warnText = '⚠️ 全图饱和轨道红圈轰炸！高速驶离红色警戒区！'; b.warnTimer = 2.7;
+                for (let k = 0; k < cnt; k++) {
+                  const spread = k < Math.ceil(cnt * 0.6) ? 62 : 175;
+                  const tx = THREE.MathUtils.clamp(player.x + player.vx * 0.4 + (Math.random() - 0.5) * spread, PLAY_MIN_X + 20, PLAY_MAX_X - 20);
+                  const tz = THREE.MathUtils.clamp(player.z + player.vz * 0.4 + (Math.random() - 0.5) * spread, PLAY_MIN_Z + 20, PLAY_MAX_Z - 20);
+                  spawnMegaTelegraph(tx, tz, 13.5 + evo.tier * 0.8, (1.42 + k * 0.07) * tM, Math.round(36 * dM), 0xff2e55);
+                }
+              } else if (sk === 'warp_strike') {
+                b.warnText = '⚠️ 霸主瞬移雷霆突袭锁定！侧向甩尾闪开紫圈！'; b.warnTimer = 2.4;
+                const tx = THREE.MathUtils.clamp(player.x + player.vx * 0.35, PLAY_MIN_X + 24, PLAY_MAX_X - 24);
+                const tz = THREE.MathUtils.clamp(player.z + player.vz * 0.35, PLAY_MIN_Z + 24, PLAY_MAX_Z - 24);
+                b.warpTarget = { x: tx, z: tz }; b.warpCharge = 1.25 * tM;
+                spawnMegaTelegraph(tx, tz, 17, 1.25 * tM, Math.round(38 * dM), 0xa855f7);
+                sfx.playBossSiren();
               } else {
-                // Apocalypse Overlord Siege Behemoth
-                if (b.specialIdx === 0) {
-                  b.warnText = '⚠️ 三向末日死光旋转阵启动！极速绕圈闪避！'; b.warnTimer = 3.8;
-                  for (let k = 0; k < 3; k++) {
-                    spawnMegaLaser(b, baseAng + (Math.PI * 2 * k) / 3, 0.52 * (b.phase === 2 ? 1.25 : 1), 112, 42, 0xf97316);
-                  }
-                  sfx.playBossSiren();
-                } else if (b.specialIdx === 1) {
-                  b.warnText = '⚠️ 末日饱和红圈核爆地毯！极速驶离警示区！'; b.warnTimer = 2.8;
-                  const cnt = b.phase === 2 ? 10 : 7;
-                  for (let k = 0; k < cnt; k++) {
-                    const tx = THREE.MathUtils.clamp(player.x + (Math.random() - 0.5) * 62, PLAY_MIN_X + 18, PLAY_MAX_X - 18);
-                    const tz = THREE.MathUtils.clamp(player.z + (Math.random() - 0.5) * 62, PLAY_MIN_Z + 18, PLAY_MAX_Z - 18);
-                    spawnMegaTelegraph(tx, tz, 14.5, 1.3 + k * 0.08, 46, 0xf97316);
-                  }
-                  for (let m = 0; m < (b.phase === 2 ? 6 : 4); m++) spawnEnemyHomingMissile(b.x + (m - 2) * 4, b.z);
-                } else {
-                  b.warnText = '⚠️ 双重反向 18 联地狱螺旋弹幕！寻找弹幕缝隙！'; b.warnTimer = 2.5;
-                  fireEnemyRing(b.x, b.z, 18, gameTime * 2.2, { colorType: 'gold', speed: 34 + stage * 2, dmg: 19, life: 5.2 });
-                  fireEnemyRing(b.x, b.z, 18, -gameTime * 2.2 + 0.17, { colorType: 'red', speed: 42 + stage * 2, dmg: 19, life: 5.2 });
+                // barrage_storm
+                const rings = (evo.tier >= 3 || p2) ? 2 : 1;
+                const perRing = 14 + evo.tier * 3 + (p2 ? 4 : 0);
+                b.warnText = `⚠️ ${rings === 2 ? '双重反向' : '高密度'}螺旋弹幕风暴！寻找弹幕缝隙穿行！`; b.warnTimer = 2.5;
+                fireEnemyRing(b.x, b.z, perRing, gameTime * 2.0, { colorType: 'gold', speed: 32 + Math.min(20, stage * 2.4), dmg: Math.round(16 * dM), life: 5.2 });
+                if (rings === 2) {
+                  fireEnemyRing(b.x, b.z, perRing, -gameTime * 2.0 + Math.PI / perRing, { colorType: 'red', speed: 40 + Math.min(22, stage * 2.4), dmg: Math.round(16 * dM), life: 5.2 });
                 }
+                const mCnt = evo.tier === 1 ? 2 : (2 + evo.tier);
+                for (let m = 0; m < mCnt; m++) spawnEnemyHomingMissile(b.x + (m - (mCnt - 1) * 0.5) * 4, b.z);
               }
             }
           } else {
@@ -5996,14 +6243,74 @@
         }
       }
 
+      // Update Arena-Wide Boss Map Cannons (Telegraph -> Blazing Full-Map Beam!)
+      for (let i = bossMapCannons.length - 1; i >= 0; i--) {
+        const bc = bossMapCannons[i];
+        if (!bc.fired) {
+          bc.chargeTime -= dt;
+          const prog = Math.min(1, 1 - bc.chargeTime / bc.maxCharge);
+          if (bc.trackFrac > 0 && prog < bc.trackFrac) {
+            const targetA = Math.atan2(-(player.x - bc.ox), -(player.z - bc.oz));
+            let diff = targetA - bc.ang;
+            while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
+            bc.ang += diff * Math.min(1, dt * 4.2);
+            bc.grp.rotation.y = bc.ang;
+          }
+          bc.fillMesh.scale.set(0.05 + prog * 0.95, 1, 1);
+          bc.fillMat.opacity = 0.25 + prog * 0.45;
+          bc.railMat.opacity = 0.55 + Math.sin(gameTime * 34) * 0.4;
+          bc.outerMat.opacity = 0.18 + prog * 0.20;
+          if (bc.chargeTime <= 0) {
+            bc.fired = true;
+            bc.beamMesh.visible = true;
+            bc.coreMesh.visible = true;
+            bc.fillMat.opacity = 0.85;
+            sfx.playBossMapCannonFire();
+            shakeIntensity = Math.max(shakeIntensity, 1.35);
+          }
+        } else {
+          bc.activeTime -= dt;
+          const fade = Math.max(0, bc.activeTime / bc.maxActive);
+          const pulse = 0.88 + Math.sin(gameTime * 42) * 0.16;
+          bc.beamMesh.scale.set(pulse * fade + 0.15, pulse * fade + 0.15, 1);
+          bc.coreMesh.scale.set(pulse * fade + 0.1, pulse * fade + 0.1, 1);
+          bc.beamMat.opacity = fade * 0.88;
+          bc.coreMat.opacity = fade * 0.98;
+          bc.outerMat.opacity = fade * 0.35;
+          bc.fillMat.opacity = fade * 0.55;
+          bc.railMat.opacity = fade * 0.85;
+          if (bc.hitCd > 0) bc.hitCd -= dt;
+          else if (fade > 0.22) {
+            const fx = -Math.sin(bc.ang), fz = -Math.cos(bc.ang);
+            const rx = Math.cos(bc.ang), rz = -Math.sin(bc.ang);
+            const dx = player.x - bc.ox, dz = player.z - bc.oz;
+            const along = dx * fx + dz * fz;
+            const perp = Math.abs(dx * rx + dz * rz);
+            const inLen = bc.centered ? (Math.abs(along) <= bc.length * 0.5) : (along >= 0 && along <= bc.length);
+            if (inLen && perp <= bc.halfWidth + player.radius * 0.6) {
+              bc.hitCd = 0.28;
+              damagePlayer(bc.dmg, false);
+              spawnParticles(player.x, 3.0, player.z, bc.colorHex, 10, 20, 1.0, 0.35);
+            }
+          }
+          if (bc.activeTime <= 0) {
+            dynamicGroup.remove(bc.grp);
+            bc.geos.forEach(g => g.dispose());
+            bc.mats.forEach(m => m.dispose());
+            bossMapCannons.splice(i, 1);
+          }
+        }
+      }
+
       const bossWrap = document.getElementById('boss-bar-wrap');
       const shieldRow = document.getElementById('boss-shield-row');
       const warnEl = document.getElementById('boss-skill-warn');
       if (nearestBoss) {
         bossWrap.style.display = 'block';
         bossWrap.classList.toggle('mega-boss', !!nearestBoss.isMega);
+        const tierTag = (nearestBoss.isMega && nearestBoss.evo) ? `[${nearestBoss.evo.tierLabel}] ` : '';
         const phaseTag = nearestBoss.isMega ? (nearestBoss.phase === 2 ? '【狂暴二阶段】' : '【一阶段】') : '';
-        document.getElementById('boss-name').textContent = `${nearestBoss.name} ${phaseTag}`;
+        document.getElementById('boss-name').textContent = `${nearestBoss.name} ${tierTag}${phaseTag}`;
         document.getElementById('boss-hp-fill').style.width = Math.max(0, (nearestBoss.hp / nearestBoss.maxHp) * 100) + '%';
         document.getElementById('boss-hp-text').textContent = `${Math.ceil(nearestBoss.hp).toLocaleString()} / ${Math.ceil(nearestBoss.maxHp).toLocaleString()}`;
         if (nearestBoss.isMega && nearestBoss.shield > 0) {
@@ -6577,10 +6884,10 @@
 
       const ov = document.getElementById('upgrade-overlay');
       ov.classList.add('mythic-mode');
-      const curGoal = getStageKillGoal(stage), nextGoal = getStageKillGoal(stage + 1), nextArmy = getStageCrowdTarget(stage + 1);
-      document.getElementById('upg-wave-tag').textContent = `🏆 第 ${stage} 关 ${curGoal.toLocaleString()} 斩达成！下关增兵至 ${nextArmy.toLocaleString()} 人（目标 ${nextGoal.toLocaleString()} 斩）`;
+      const nextGoal = getStageKillGoal(stage + 1), nextArmy = getStageCrowdTarget(stage + 1), nextEvo = getBossEvolutionProfile(stage + 1);
+      document.getElementById('upg-wave-tag').textContent = `🏆 击败 ${lastDefeatedBossName || `第 ${stage} 关霸主`}！下关增兵至 ${nextArmy.toLocaleString()} 人（下关霸主：${nextEvo.tierLabel}）`;
       document.getElementById('upg-modal-title').textContent = '选择一项神话级技能进化 / 终极改造';
-      document.getElementById('upg-modal-sub').innerHTML = `永久替换你的基础技能为进化神技并回满耐久护盾！第 ${stage + 1} 关敌军数量、基础血速伤与弹幕全面升级！`;
+      document.getElementById('upg-modal-sub').innerHTML = `永久替换你的基础技能为进化神技并回满耐久护盾！第 ${stage + 1} 关目标 ${nextGoal.toLocaleString()} 斩后将降临 <strong>${nextEvo.tierLabel}</strong> 关卡霸主！`;
       document.getElementById('btn-close-upg-modal').style.display = 'none';
 
       renderFullModalCards(modalChoices, true);
@@ -6631,15 +6938,15 @@
         upg.apply(player);
         sfx.playMythicFanfare();
 
-        // Advance to Next Stage with Escalating Kill Goal, More Troops & Stronger Base Stats!
+        // Advance to Next Stage with Escalating Kill Goal, More Troops & Stronger Evolving Boss!
         for (const eb of enemyBullets) dynamicGroup.remove(eb.mesh); enemyBullets.length = 0;
         for (const hm of enemyHomingMissiles) dynamicGroup.remove(hm.grp); enemyHomingMissiles.length = 0;
-        for (const tg of megaTelegraphs) { dynamicGroup.remove(tg.grp); tg.ringMat.dispose(); tg.fillMat.dispose(); } megaTelegraphs.length = 0;
-        for (const ml of megaLasers) { dynamicGroup.remove(ml.mesh); ml.geo.dispose(); ml.mat.dispose(); } megaLasers.length = 0;
-        const prevGoal = getStageKillGoal(stage);
+        clearBossHazards();
         const prevHpM = getStageHpMult(stage), prevSpdM = getStageSpdMult(stage), prevLimit = activeCrowdLimit;
         stage++;
-        stageKills = Math.max(0, stageKills - prevGoal);
+        stageKills = 0;
+        stageBossSpawned = false;
+        stageBossPending = false;
         player.hp = player.maxHp;
         if (player.maxShield > 0) player.shield = player.maxShield;
         updatePlayerVisualUpgrades();
@@ -6659,13 +6966,8 @@
         isMythicModalActive = false;
         updateUpgradeTray();
         state = GAME_STATE.PLAYING;
-        const megaBoss = bosses.find(b => b.isMega);
-        if (megaBoss) {
-          sfx.playBossSiren();
-          showBanner(`🚨 第 ${stage} 关霸主降临！${megaBoss.name} 现身广场核心 · 增兵至 ${activeCrowdLimit.toLocaleString()} 人！`);
-        } else {
-          showBanner(`🔥 第 ${stage} 关开启！敌军增兵至 ${activeCrowdLimit.toLocaleString()} 人（目标 ${getStageKillGoal(stage).toLocaleString()} 斩）· 血速伤全面升级！`);
-        }
+        const nextEvo = getBossEvolutionProfile(stage);
+        showBanner(`🔥 第 ${stage} 关开启！增兵至 ${activeCrowdLimit.toLocaleString()} 人（击杀 ${getStageKillGoal(stage).toLocaleString()} 召唤【${nextEvo.tierLabel}】霸主）！`);
         renderLiveUpgradeDock();
         if (controlMode === 'fps') requestFpsLock();
         updateFpsOverlayVisibility();
@@ -6847,11 +7149,26 @@
 
       const curStageGoal = getStageKillGoal(stage);
       const nextCrowd = getStageCrowdTarget(stage + 1);
+      const activeGuardian = stageBossSpawned && bosses.some(b => b.isStageGuardian);
+      document.getElementById('wave-bar').classList.toggle('boss-phase', activeGuardian);
       document.getElementById('stage-label').textContent = `第 ${stage} 关 · ${activeCrowdLimit.toLocaleString()} 大军`;
-      document.getElementById('mm-stage-tag').textContent = `第${stage}关·${(activeCrowdLimit / 1000).toFixed(activeCrowdLimit % 1000 === 0 ? 0 : 1)}k`;
-      document.getElementById('stage-kills').textContent = Math.min(curStageGoal, stageKills).toLocaleString();
-      document.getElementById('stage-goal').textContent = curStageGoal.toLocaleString();
-      document.getElementById('stage-fill').style.width = Math.min(100, (stageKills / curStageGoal) * 100) + '%';
+      document.getElementById('mm-stage-tag').textContent = activeGuardian ? `第${stage}关·BOSS` : `第${stage}关·${(activeCrowdLimit / 1000).toFixed(activeCrowdLimit % 1000 === 0 ? 0 : 1)}k`;
+      const wr = document.getElementById('wave-remain');
+      if (activeGuardian) {
+        if (wr.dataset.bossMode !== '1') {
+          wr.dataset.bossMode = '1';
+          wr.textContent = '⚔️ 击败关卡霸主解锁神技！';
+        }
+        document.getElementById('stage-fill').style.width = '100%';
+      } else {
+        if (wr.dataset.bossMode === '1' || !document.getElementById('stage-kills')) {
+          wr.dataset.bossMode = '0';
+          wr.innerHTML = '本关进度 <span id="stage-kills">0</span> / <span id="stage-goal">6,000</span>';
+        }
+        document.getElementById('stage-kills').textContent = Math.min(curStageGoal, stageKills).toLocaleString();
+        document.getElementById('stage-goal').textContent = curStageGoal.toLocaleString();
+        document.getElementById('stage-fill').style.width = Math.min(100, (stageKills / curStageGoal) * 100) + '%';
+      }
       document.getElementById('stage-threat-badge').textContent = `敌军梯度：血 ${getStageHpMult().toFixed(2)}× · 速 ${getStageSpdMult().toFixed(2)}× · 伤 ${getStageDmgMult().toFixed(2)}×`;
       document.getElementById('stage-next-hint').textContent = nextCrowd > activeCrowdLimit ? `下关增兵至 ${nextCrowd.toLocaleString()}` : `满编 20,000 极限潮`;
       document.getElementById('alive-count').textContent = (crowdAliveCount + bosses.length).toLocaleString();
@@ -6887,6 +7204,11 @@
 
         for (const b of bosses) {
           if (b.isMega) {
+            if (b.isStageGuardian) {
+              const pulseR = 9.5 + Math.sin(gameTime * 8) * 2.5;
+              mctx.strokeStyle = 'rgba(255, 30, 86, 0.85)'; mctx.lineWidth = 1.6;
+              mctx.beginPath(); mctx.arc(toMX(b.x), toMZ(b.z), pulseR, 0, Math.PI * 2); mctx.stroke();
+            }
             mctx.fillStyle = '#ff1e56'; mctx.beginPath(); mctx.arc(toMX(b.x), toMZ(b.z), 7.2, 0, Math.PI * 2); mctx.fill();
             mctx.strokeStyle = '#fef08a'; mctx.lineWidth = 2.0; mctx.stroke();
           } else {
@@ -6933,8 +7255,7 @@
       for (const ai of afterimages) { dynamicGroup.remove(ai.mesh); ai.mesh.material.dispose(); } afterimages.length = 0;
       for (const nc of nukeClouds) { dynamicGroup.remove(nc.grp); nc.mats.forEach(m => m.dispose()); } nukeClouds.length = 0;
       for (const mc of mapCannons) { dynamicGroup.remove(mc.grp); mc.mats.forEach(m => m.dispose()); mc.rings.forEach(r => r.mat.dispose()); } mapCannons.length = 0;
-      for (const tg of megaTelegraphs) { dynamicGroup.remove(tg.grp); tg.ringMat.dispose(); tg.fillMat.dispose(); } megaTelegraphs.length = 0;
-      for (const ml of megaLasers) { dynamicGroup.remove(ml.mesh); ml.geo.dispose(); ml.mat.dispose(); } megaLasers.length = 0;
+      clearBossHazards();
       for (const bz of burnZones) { dynamicGroup.remove(bz.mesh); bz.mesh.material.dispose(); } burnZones.length = 0;
       for (const lb of lightningBolts) { dynamicGroup.remove(lb.line); lb.line.geometry.dispose(); lb.line.material.dispose(); } lightningBolts.length = 0;
       for (const p of particles) dynamicGroup.remove(p.mesh); particles.length = 0;
@@ -6953,6 +7274,7 @@
       playerLevel = 1; currentXp = 0; nextLevelXp = xpNeededForLevel(1);
       pendingUpgrades = 0; liveUpgradeChoices = []; modalChoices = [];
       isMythicModalActive = false; stageClearTriggered = false;
+      stageBossSpawned = false; stageBossPending = false; lastDefeatedBossName = '';
       autoPickTimer = 0;
       swarmBulletTimer = 1.6; swarmCurvedTimer = 3.8; homingThreatTimer = 5.6;
 
@@ -6991,8 +7313,8 @@
       camPos.set(player.x + Math.sin(camState.yaw) * horiz, 3.2 + Math.sin(camState.pitch) * camState.dist, player.z + Math.cos(camState.yaw) * horiz);
 
       showBanner(isMobileControlActive()
-        ? '🧭 第 1 关 · 5,500 敌军环伺曜环要塞！左摇杆冲锋，划屏转视角！'
-        : '🧭 第 1 关 · 5,500 敌军环伺太阳神星环（目标 6,000 斩进化神技）！全速突击！');
+        ? '🧭 第 1 关 · 击杀 6,000 敌军召唤关卡霸主！左摇杆冲锋，划屏转视角！'
+        : '🧭 第 1 关 · 击杀 6,000 敌军召唤关卡霸主，击败即可进化神技！');
       if (controlMode === 'fps') requestFpsLock();
       updateFpsOverlayVisibility();
     }
@@ -7204,6 +7526,7 @@
         updateVFX(dt);
         updateFloatingTexts(dt);
         updateAutoPickCountdown(dt);
+        if (stageBossPending) spawnStageGuardianBoss();
         if (stageClearTriggered) triggerStageClearMythicDraft();
         updateHUD();
       } else {

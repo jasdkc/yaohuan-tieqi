@@ -107,3 +107,27 @@
 3. 要改鼠标拖拽灵敏度：`index.html` 的 `DRAG_YAW_SENS` / `DRAG_PITCH_SENS`（现约第 3368 行，0.013 / 0.008）。背景音乐在 `BGM_*` 常量与 `_scheduleBgmStep` / `updateMusic`（现约第 1296 行起）；技能音效在 `playSkill`（约第 1548 行）/ `playMapCannonShot`（约第 1635 行）/ `playClone*`（约第 1652 行起）；分身音效调用点在 `triggerClonesMirrorSkill`（约第 4091 行）/ `spawnAllySquad` / `updateAllyTanks`。手机划屏：`TOUCH_YAW_SENS` / `TOUCH_PITCH_SENS`（0.0165 / 0.0105）；FPS 指针锁定：`mousemove` 里的 0.0028 / 0.0023。改完追加本日志并 push。
 4. 没有自动测试 / 构建脚本。可参考本日志用临时静态服务器 + 无头 Chrome CDP 实跑；临时文件放 `%TEMP%\game-review\`，不要入库。
 5. Pages API：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages`（`build_type=legacy`，`source main /`）；构建记录：`GET https://api.github.com/repos/jasdkc/yaohuan-tieqi/pages/builds`。
+
+### 2026-12-17 19:41–19:47 · 入口页精炼 + 词汇去敏（「铁骑」→「先锋」）+ Boss 体系大改革
+- 操作者：Antigravity（Gemini 4 Neon）
+- 用户要求：
+  1. 精炼刚进入游戏时的入口页面介绍（先讲背景，再简要说明规则，去掉复杂文字墙）。
+  2. 避免使用「铁骑」二字，替换为更合适的词。
+  3. Boss 体系大改革：(a) 增强强度并加入更多全图地图炮、弹幕与激光等需走位规避的大范围技能；(b) 每固定关卡必出 Boss；(c) 获取大技能（神话进化）前必须先击败 Boss；(d) 引入 Boss 进化与动态权重机制（前期 0 神话可打，后期随进度/神话数/等级攀升）。
+- 改动文件：
+  - `index.html`（7223 → 7546 行，419,130 bytes，SHA-256 `5933c8567b9d4d920d13cf10d4541bb0041eea0ca22ac476d87da104bd09f831`）：
+    - **入口页精炼**：`.start-card` 缩窄为 `580px`，标题改为 `曜环先锋`（副标 `无尽万人无双 3D`），正文精简为 2 句背景 + 3 条单行规则（`.start-rules`）+ `立即出击` 按钮 + 底部一行 PC/手机操作提示；同步补全矮横屏紧凑样式。
+    - **词汇替换**：`<title>` 与入口标题中的「铁骑」替换为「先锋」（`曜环先锋`）。
+    - **Boss 进化与权重**：新增 `getAcquiredMythicCount()`、`getBossEvolutionProfile(st)`、`pickWeightedBossSkill(b)`。共 4 阶进化：`I阶·初醒体`（第 1 关，~5,200 HP、0.68× 伤、1.28× 预警、16% 二阶段护盾、18% 单次伤害上限）、`II阶·强化体`（2–3 关）、`III阶·觉醒体`（4–5 关）、`IV阶·终焉体+N`（6 关起无尽递增）。体型与漂浮进化光环（`evoRing1` / `evoRing2`）同步进化；血量随关卡、已获神话数与玩家等级动态加权，并带 `maxHitFrac` 防一击瞬秒上限。
+    - **全图大范围技能**：新增 `bossMapCannons`、`spawnBossMapCannon()`、`clearBossHazards()` 及 8-bit 蓄力/发射音效（`playBossMapCannonCharge` / `playBossMapCannonFire`，带节流防爆音）。Boss 技能池按进化阶位权重抽取 7 种技能（避免连放同招）：单道全图狙击地图炮（前 25% 轻追踪后锁定）、十字/六芒星全图地图炮（II阶+）、3–4 道平行封路地图炮（III阶+）、185–297m 超长旋转激光阵（2–4 向）、饱和轨道红圈轰炸、双重反向螺旋弹幕风暴、瞬移雷霆突袭（II阶+）。
+    - **每关必出 + 绑定大技能**：取消原先仅偶数关开局刷新巨型 Boss 的逻辑；改为**每关**达成歼敌目标后，由 `recordKill` 置 `stageBossPending = true`，在 `animate()` 调用 `spawnStageGuardianBoss()`（三原型轮换）在玩家约 115m 处降临并进入霸主讨伐阶段（血条常驻、罗盘红箭头指引、小地图脉冲红圈、顶部进度条切换为 `⚔️ 击败关卡霸主解锁神技！`）。仅当 `isStageGuardian` 霸主被击杀后才置 `stageClearTriggered = true` 弹出神话进化三选一；选完后重置 `stageKills = 0` 并进入下一关。巡逻小 Boss 更名为「精英」保留。
+  - `README.md`：标题改为 `曜环先锋：无尽万人无双 3D`，更新「玩法」中敌人与过关/大技能说明。
+  - `AGENTS.md`：更新游戏名称、行数与最近改动摘要（仓库路径 `jasdkc/yaohuan-tieqi` 暂保持不变，未改动线上 URL）。
+- 关键决策：
+  - 将「铁骑」替换为「先锋」（`曜环先锋`），契合地图「先锋出击甲板」；未私自重命名 GitHub 仓库/Pages URL，以免打断现有链接，已在回复中提示用户可按需在 GitHub 后台改名。
+  - 关卡霸主改为「达标后召唤 → 击败后解锁神话进化」，既保证每关必出且不会被流弹提前秒掉，又严格绑定了大技能获取。
+- 验证方法与结果：
+  - 静态检查：`index.html` / `README.md` / `AGENTS.md` 均含 `0` 处「铁骑」；`new Function` 语法通过；CSS 花括号平衡（372/372）；84 个 `getElementById` 零缺失；打印 1–8 关 Boss 进化曲线符合预期。
+  - 无头 Chrome CDP 端到端实跑（临时目录 `%TEMP%\game-review\test.html` 注入仅测试态钩子，未污染仓库）：菜单显示 `曜环先锋` 且 3 条规则 → 点击开始进入 `playing` → 触发第 1 关 6,000 斩后未提前弹神话弹窗，而是召唤 `赤穹裁决者·浮空重炮要塞 [I阶·初醒体]`（5,200 HP）且顶部显示 `⚔️ 击败关卡霸主解锁神技！` → 发射全图地图炮正常 → 击杀霸主后自动弹出神话进化三选一 → 选择首张卡进入第 2 关且状态重置（`stageKills=0, stageBossSpawned=false`）。**JS Exceptions: 0，`E2E RESULT: PASS`**。
+- 是否同步到 GitHub：见下方提交记录（`main` 分支）。
+- 遗留事项：GitHub 仓库名与在线 URL 仍为 `yaohuan-tieqi`（如需一并去掉 URL 里的拼音，可在 GitHub 仓库 Settings → Rename 修改）。
